@@ -1,16 +1,29 @@
-### Hi there
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img src="assets/banner-light.svg" alt="luckyhorse2026: LLM agents, model routing, evaluation" width="100%">
+</picture>
 
-I build and evaluate miners for [Bittensor](https://bittensor.com) subnets. Right now that means LLM routing:
-picking the model, provider and reasoning effort for each request, so that accuracy per dollar comes out highest.
+I build LLM agents and the tools to measure them: routers that pick a model for each request, test setups with real time and cost limits, and dashboards for the open AI competitions on [Bittensor](https://bittensor.com).
 
-**Public projects**
+### Projects
 
-| Repo | What it is |
-|---|---|
-| [sn34-dashboard](https://github.com/luckyhorse2026/sn34-dashboard) | Static dashboard for the SN34 (Yugos) LLM-router competition: runs, champions, datasets and economics, built from the public API and chain |
-| [yugos-miner-tools](https://github.com/luckyhorse2026/yugos-miner-tools) | Pre-submission checks for router bundles against the live model card, plus a watcher for new benchmark packs |
-| [llm-budget-proxy](https://github.com/luckyhorse2026/llm-budget-proxy) | OpenAI-style chat endpoint that sends `claude-*` to Anthropic and the rest to OpenRouter, with a hard spending cap per provider |
-| [paired-speedup](https://github.com/luckyhorse2026/paired-speedup) | Compares two builds or agents over paired benchmark runs: geometric-mean speed-up and a one-sided Wilcoxon signed-rank p-value, with failed runs counted as timeouts |
+| Project | What it does | Built with |
+|---|---|---|
+| [**paired‑speedup**](https://github.com/luckyhorse2026/paired-speedup) | Tells you whether build B is really faster than build A, or just lucky: geometric-mean speed-up and a signed-rank test over paired runs | Python, standard library only |
+| [**llm‑budget‑proxy**](https://github.com/luckyhorse2026/llm-budget-proxy) | One OpenAI-style endpoint for Anthropic and OpenRouter models, with a spending cap per provider | Node.js |
+| [**sn34‑dashboard**](https://github.com/luckyhorse2026/sn34-dashboard) | Runs, champions, datasets and economics of an LLM-routing competition (Bittensor SN34), from public data | React, Vite, Python |
+| [**yugos‑miner‑tools**](https://github.com/luckyhorse2026/yugos-miner-tools) | Checks a router bundle against the live model card before you pay for a hosted run | Python, Shell |
 
-**Topics I work on:** cost-aware model routing, evaluating agents inside real coding harnesses (Claude Code, Codex
-CLI, OpenCode), and benchmark measurement that matches hosted time and call limits.
+### How I work
+
+- **Compare in pairs.** Two versions run on the same tasks, and a difference counts only when it is larger than the noise.
+- **Count failures.** A failed run is charged as a timeout, never dropped.
+- **Cap the spend in code.** A runaway test should stop itself, not be noticed the next morning.
+
+### Tools I use
+
+Python, PyTorch, JavaScript, Node.js, React, Docker, Linux
+
+### Contact
+
+Questions and bug reports are welcome: please open an issue in the project it is about.
